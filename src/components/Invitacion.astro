@@ -1,0 +1,64 @@
+---
+// src/components/Invitacion.astro
+// La invitación completa, en un solo lugar.
+// La usan src/pages/index.astro (1 pase) y src/pages/[pases].astro (/pase=1 a /pase=5).
+// Para agregar, quitar o reordenar secciones, se cambia SOLO acá.
+import Layout from "../layouts/Layout.astro";
+
+import Portada from "./Portada.astro";
+import NombresFlores from "./NombresFlores.astro";
+import Contador from "./Contador.astro";
+import DirecionCeremonia from "./DireccionCeremonia.astro";
+import DirecionRecepcion from "./DireccionRecepcion.astro";
+import DireccionAlmuerzo from "./DireccionAlmuerzo.astro";
+import NombresPadres from "./NombresPadres.astro";
+import Padrinos from "./Padrinos.astro";
+import Fotos from "./Fotos.astro";
+import Itinerario from "./Itinerario.astro";
+import CodigoVestimenta from "./CodigoVestimenta.astro";
+import SugerenciaRegalo from "./SugerenciaRegalo.astro";
+import Fotos2 from "./Fotos2.astro";
+import Fotos3 from "./Fotos3.astro";
+import Restriccion from "./Restriccion.astro";
+import Confirmar from "./Confirmar.astro";
+import Compartirfotos from "./Compartirfotos.astro";
+import Reproductor from "./Reproductor.astro";
+import Despedida from "./Despedida.astro";
+import Calendario from "./Calendario.astro";
+import Cita from "./Cita.astro";
+import Pase from "./Pase.astro";
+import Foto from "./Foto.astro";
+
+interface Props {
+    numeroPases: number;
+}
+
+const { numeroPases } = Astro.props;
+---
+
+<Layout title="Alain & Alejandra">
+    <Portada />
+    <NombresFlores />
+    <Cita />
+    <!-- <Reproductor /> -->
+    <Contador />
+    <Calendario />
+    <DirecionCeremonia />
+    <DirecionRecepcion />
+    <DireccionAlmuerzo />
+    <NombresPadres />
+    <!-- <Padrinos />  sin datos todavía: el cliente no mandó los padrinos -->
+
+    <!-- <Fotos />  este es ls foto original-->
+    <Itinerario />
+    <CodigoVestimenta />
+    <SugerenciaRegalo />
+    <!-- <Fotos2 /> -->
+    <!-- <Restriccion /> -->
+    <!-- <Compartirfotos /> -->
+    <Pase numeroPases={numeroPases} />
+    <Confirmar />
+    <Foto />
+    <!-- <Fotos3 /> -->
+    <Despedida />
+</Layout>

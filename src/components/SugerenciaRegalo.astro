@@ -1,0 +1,302 @@
+<!-- ═══════════════════════════════════════════════════════════ --><!-- 🎁 SECCIÓN: SUGERENCIA DE REGALES                           --><!-- ═══════════════════════════════════════════════════════════ -->
+<section class="relative w-full py-16 sm:py-20 md:py-24 lg:py-32">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- 📇 CARD DE MESA DE REGALOS -->
+        <div class="flex justify-center">
+            <div class="relative w-[300px]" id="card-regalos">
+                <!-- BOTÓN DECORATIVO SUPERIOR -->
+                <div
+                    class="absolute z-20"
+                    style="top: -30px; left: 50%; transform: translateX(-50%);"
+                >
+                    <div class="w-16 h-16" id="boton-decorativo-regalos">
+                        <img
+                            src="/imagenes/boton.png"
+                            alt="Decoración"
+                            class="w-full h-full object-contain"
+                        />
+                    </div>
+                </div>
+
+                <!-- CARD PRINCIPAL -->
+                <div
+                    class="relative rounded-2xl shadow-xl overflow-hidden bg-[#f5f5f5]"
+                    id="card-principal-regalos"
+                >
+                    <!-- IMAGEN DE FONDO -->
+                    <img
+                        src="/imagenes/fondoplomo.png"
+                        alt="Fondo mesa regalos"
+                        class="absolute inset-0 w-full h-full object-cover"
+                    />
+
+                    <!-- VELO BLANCO: mismo tono que las tarjetas de NombresFlores -->
+                    <div class="absolute inset-0 bg-white/40"></div>
+                    <div
+                        class="absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-white/20 to-transparent"
+                    >
+                    </div>
+
+                    <!-- Contenido de la card -->
+                    <div
+                        class="relative px-4 pt-16 pb-12 z-10 flex flex-col items-center"
+                    >
+                        <!-- TÍTULO PRINCIPAL -->
+                        <div class="text-center mb-6" id="titulo-regalos">
+                            <h2
+                                class="font-great-vibes text-[2.25rem] text-[#5E6B4A] leading-tight"
+                            >
+                                Sugerencia de Regalos
+                            </h2>
+                        </div>
+
+                        <!-- TEXTO DESCRIPTIVO -->
+                        <div class="text-center mb-8" id="texto-regalos">
+                            <p
+                                class="font-cormorant-sc text-lg text-[#5E6B4A] leading-relaxed"
+                            >
+                                Su presencia es lo más importante. En caso de
+                                que quisiera realizar un regalo, puede hacerlo
+                                por QR.
+                            </p>
+                        </div>
+
+                        <!-- BANCO + QR + BOTONES -->
+                        <div class="flex flex-col items-center mb-6" id="qr-regalos">
+                            <p
+                                class="font-cormorant-sc text-lg text-[#5E6B4A] font-semibold tracking-wide text-center mb-3"
+                            >
+                                Banco Mercantil Santa Cruz
+                            </p>
+                            <div class="bg-white p-3 rounded-lg shadow-md">
+                                <img
+                                    src="/imagenes/qr.png"
+                                    alt="QR para regalo de boda"
+                                    class="w-52 h-52 object-contain"
+                                    loading="lazy"
+                                />
+                            </div>
+                            <div class="flex items-center justify-center gap-3 mt-4">
+                                <button
+                                    type="button"
+                                    id="btn-ver-qr"
+                                    class="px-4 py-2 border-2 rounded-full font-crimson text-sm uppercase tracking-wider font-semibold transition-all duration-300 btn-qr"
+                                >
+                                    Ver QR
+                                </button>
+                                <a
+                                    href="/imagenes/qr.png"
+                                    download="QR-regalo-Alain-y-Alejandra.png"
+                                    class="px-4 py-2 border-2 rounded-full font-crimson text-sm uppercase tracking-wider font-semibold transition-all duration-300 btn-qr"
+                                >
+                                    Descargar QR
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- DATOS DE LA CUENTA -->
+                        <div class="text-center" id="datos-cuenta">
+                            <p
+                                class="font-crimson text-base text-[#4A5538] font-semibold uppercase leading-snug"
+                            >
+                                Darwing Alain Moscosos Velasquez
+                            </p>
+                            <p class="font-crimson text-base text-[#5E6B4A] mb-3">
+                                Número de cuenta 1016273402
+                            </p>
+                            <p
+                                class="font-crimson text-base text-[#4A5538] font-semibold"
+                            >
+                                Concepto
+                            </p>
+                            <p class="font-crimson text-base text-[#5E6B4A]">
+                                Regalo de boda Alain y Alejandra
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- 🎬 ANIMACIONES CON GSAP - SOLO AL BAJAR                     -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <script>
+        import { gsap } from "gsap";
+        import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        if (typeof window !== "undefined") {
+            document.addEventListener("DOMContentLoaded", () => {
+                // Animación del botón decorativo
+                gsap.fromTo(
+                    "#boton-decorativo-regalos",
+                    {
+                        opacity: 0,
+                        scale: 0,
+                        rotation: -180,
+                    },
+                    {
+                        opacity: 1,
+                        scale: 1,
+                        rotation: 0,
+                        duration: 1,
+                        ease: "back.out(1.7)",
+                        scrollTrigger: {
+                            trigger: "#card-regalos",
+                            start: "top 80%",
+                            toggleActions: "play none none reset",
+                        },
+                    },
+                );
+
+                // Animación de la card
+                gsap.fromTo(
+                    "#card-principal-regalos",
+                    {
+                        opacity: 0,
+                        y: 50,
+                        scale: 0.95,
+                    },
+                    {
+                        opacity: 1,
+                        y: 0,
+                        scale: 1,
+                        duration: 1,
+                        ease: "power3.out",
+                        scrollTrigger: {
+                            trigger: "#card-regalos",
+                            start: "top 80%",
+                            toggleActions: "play none none reset",
+                        },
+                    },
+                );
+
+                // Animación del título
+                gsap.fromTo(
+                    "#titulo-regalos",
+                    {
+                        opacity: 0,
+                        y: -20,
+                    },
+                    {
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.8,
+                        ease: "power2.out",
+                        scrollTrigger: {
+                            trigger: "#card-regalos",
+                            start: "top 80%",
+                            toggleActions: "play none none reset",
+                        },
+                    },
+                );
+
+                // Animación del texto
+                gsap.fromTo(
+                    "#texto-regalos",
+                    {
+                        opacity: 0,
+                        y: 20,
+                    },
+                    {
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.8,
+                        delay: 0.2,
+                        ease: "power2.out",
+                        scrollTrigger: {
+                            trigger: "#card-regalos",
+                            start: "top 80%",
+                            toggleActions: "play none none reset",
+                        },
+                    },
+                );
+
+                // Animación del QR y de los datos de la cuenta
+                gsap.fromTo(
+                    ["#qr-regalos", "#datos-cuenta"],
+                    {
+                        opacity: 0,
+                        y: 20,
+                    },
+                    {
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.8,
+                        delay: 0.5,
+                        stagger: 0.2,
+                        ease: "power2.out",
+                        scrollTrigger: {
+                            trigger: "#qr-regalos",
+                            start: "top 85%",
+                            toggleActions: "play none none reset",
+                        },
+                    },
+                );
+            });
+        }
+    </script>
+
+    <!-- QR EN PANTALLA GRANDE: se abre con "Ver QR", se cierra tocando afuera o la X -->
+    <div
+        id="modal-qr"
+        class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/80 p-6"
+        role="dialog"
+        aria-modal="true"
+        aria-label="QR para regalo de boda"
+    >
+        <button
+            type="button"
+            id="cerrar-qr"
+            class="absolute top-4 right-4 w-11 h-11 rounded-full bg-white/90 text-[#4A5538] text-3xl leading-none"
+            aria-label="Cerrar"
+        >
+            ×
+        </button>
+        <div class="bg-white p-4 rounded-xl">
+            <img
+                src="/imagenes/qr.png"
+                alt="QR para regalo de boda"
+                class="w-[80vw] max-w-[420px] h-auto object-contain"
+            />
+        </div>
+    </div>
+
+    <script>
+        const modalQr = document.getElementById("modal-qr");
+        const abrirQr = () => {
+            modalQr?.classList.remove("hidden");
+            modalQr?.classList.add("flex");
+        };
+        const cerrarQr = () => {
+            modalQr?.classList.add("hidden");
+            modalQr?.classList.remove("flex");
+        };
+        document.getElementById("btn-ver-qr")?.addEventListener("click", abrirQr);
+        document.getElementById("cerrar-qr")?.addEventListener("click", cerrarQr);
+        modalQr?.addEventListener("click", (e) => {
+            if (e.target === modalQr) cerrarQr();
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") cerrarQr();
+        });
+    </script>
+</section>
+
+<style>
+    /* Mismo estilo que los botones "Ver ubicación" */
+    .btn-qr {
+        border-color: #9a864a;
+        color: #9a864a;
+    }
+    .btn-qr:hover,
+    .btn-qr:active {
+        background-color: #9a864a;
+        color: white;
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(18, 42, 77, 0.3);
+    }
+</style>

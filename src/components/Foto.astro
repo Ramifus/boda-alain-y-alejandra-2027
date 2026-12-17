@@ -201,7 +201,8 @@
             });
 
             // ── FOTOS ──
-            const fotos = [1, 2, 3, 4, 5].map((n, i) => ({
+            // La 3 no va: es la foto del sobre de NombresFlores
+            const fotos = [1, 2, 4, 5].map((n, i) => ({
                 src: `/imagenes/fotos/galeria-${n}.jpg`,
                 alt: `Foto ${i + 1}`,
             }));
